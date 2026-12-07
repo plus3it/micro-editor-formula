@@ -11,6 +11,8 @@
 {%- set install_root = micro_editor.config.get('install_root',
     'C:\\Program Files\\Micro') %}
 {%- set temp_extract = 'C:\\Windows\\Temp\\micro_staging' %}
+{#- The zip unpacks to `micro-<version>`; derive that from `micro-<version>-win64.zip` #}
+{%- set extracted_dir = (download_uri | default('', true)).split('/')[-1] | regex_replace('-win[0-9]+\\.zip$', '') %}
 
 {%- if not download_uri %}
 
@@ -62,7 +64,7 @@ Move Extracted Components Into Target Destination:
     - name: {{ install_root }}
     - require:
       - archive: Extract Micro Editor Archive To Staging
-    - source: {{ temp_extract }}\micro-2.0.15
+    - source: {{ temp_extract }}\{{ extracted_dir }}
 
 Clean Up Staging Workspace:
   file.absent:
