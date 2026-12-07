@@ -7,7 +7,8 @@ micro-editor:
   lookup:
     config:
       # Set to True to add "Open with Micro" right-click Explorer options.
-      enable_context_menu: true
+      # Defaults to False.
+      enable_context_menu: false
 
       # Array of file extensions to bind automatically to micro.exe.
       # Leave empty [] to skip making any system double-click associations.
@@ -30,7 +31,4 @@ micro-editor:
       # Targeted source URI location for the engine runtime archive zip.
       # Air-gapped environments can point this to internal storage mirrors.
       download_uri: 'https://example.com/files/micro-2.0.15-win64.zip'
-
-      # Core naming convention flag (primarily utilized on Linux variants).
-      name: micro-editor
 ...
