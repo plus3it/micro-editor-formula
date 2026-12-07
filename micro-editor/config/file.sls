@@ -9,11 +9,16 @@
 
 include:
   - {{ sls_package_install }}
-{%- if grains.kernel == "Linux" %}
-  - micro-editor.config.lin_file
-{%- elif grains.kernel == "Windows" %}
+{%- if grains.kernel == "Windows" %}
   - micro-editor.config.win_file
 {%- endif %}
 
 Avoid being a null-router (config/file) - Micro Editor:
   test.nop: []
+
+{%- if grains.kernel != "Windows" %}
+
+Unsupported Operating System (config/file) - Micro Editor:
+  test.show_notification:
+    - text: This formula supports only Windows.
+{%- endif %}
