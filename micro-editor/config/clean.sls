@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 # vim: ft=sls
 
-{#- Get the `tplroot` from `tpldir` #}
-{%- set tplroot = tpldir.split('/')[0] %}
+{%- if grains.kernel == "Windows" %}
 
 include:
-{%- if grains.kernel == "Linux" %}
-  - micro-editor.config.lin_clean
-{%- elif grains.kernel == "Windows" %}
   - micro-editor.config.win_clean
 {%- endif %}
 
 Avoid being a null-router (config/clean) - Micro Editor:
   test.nop: []
+
+{%- if grains.kernel != "Windows" %}
+
+Unsupported Operating System (config/clean) - Micro Editor:
+  test.show_notification:
+    - text: This formula supports only Windows.
+{%- endif %}
